@@ -159,14 +159,14 @@ function constAssignment() {
 >(value as any) = 2 : 2
 >(value as any) : any
 >value as any : any
->value : 1
+>value : any
 >2 : 2
 
     (<any>value) = 3;
 >(<any>value) = 3 : 3
 >(<any>value) : any
 ><any>value : any
->value : 1
+>value : any
 >3 : 3
 }
 
@@ -184,16 +184,16 @@ function readonlyPropertyAssignment() {
 >(object.value as number) = 2 : 2
 >(object.value as number) : number
 >object.value as number : number
->object.value : number
+>object.value : any
 >object : { readonly value: number; }
->value : number
+>value : any
 >2 : 2
 
     (<number>object["value"]) = 3;
 >(<number>object["value"]) = 3 : 3
 >(<number>object["value"]) : number
 ><number>object["value"] : number
->object["value"] : number
+>object["value"] : any
 >object : { readonly value: number; }
 >"value" : "value"
 >3 : 3
